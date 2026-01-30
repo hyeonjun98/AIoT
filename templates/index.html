@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!doctype html>
 <html lang="ko">
   <head>
@@ -42,4 +43,47 @@
       </div>
     </div>
   </body>
+=======
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>광주 날씨 LCD</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="card">
+        <h1>광주 광산구 수완동</h1>
+
+        <div class="btn-group">
+            <button onclick="updateLCD()">LCD에 출력</button>
+            <button class="clear" onclick="clearLCD()">LCD 초기화</button>
+        </div>
+
+        <div id="result" class="result">
+            버튼을 눌러주세요 🌤️
+        </div>
+    </div>
+
+    <script>
+        function updateLCD() {
+            fetch("/update", { method: "POST" })
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("result").innerHTML =
+                        `<span class="temp">🌡 ${data.temp}°C</span>
+                         <span class="hum">💧 ${data.hum}%</span>`;
+                });
+        }
+
+        function clearLCD() {
+            fetch("/clear", { method: "POST" })
+                .then(() => {
+                    document.getElementById("result").innerText =
+                        "LCD가 초기화되었습니다 🧹";
+                });
+        }
+    </script>
+</body>
+>>>>>>> origin/SUB1_LJH
 </html>

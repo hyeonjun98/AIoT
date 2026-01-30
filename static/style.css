@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* static/style.css */
 @import url("https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap");
 
@@ -162,3 +163,78 @@ body{
   font-size: 12px;
   color: rgba(255,255,255,0.55);
 }
+=======
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+    height: 100vh;
+    margin: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: white;
+    padding: 40px 50px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    width: 360px;
+}
+
+h1 {
+    margin-bottom: 30px;
+    font-size: 26px;
+    color: #333;
+}
+
+button {
+    background-color: #4a6cf7;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 22px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: #364fc7;
+    transform: translateY(-2px);
+}
+
+.result {
+    margin-top: 30px;
+    font-size: 20px;
+    color: #222;
+}
+
+.temp {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.hum {
+    display: block;
+    font-weight: bold;
+}
+
+.btn-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+button.clear {
+    background-color: #adb5bd;
+}
+
+button.clear:hover {
+    background-color: #868e96;
+}
+
+>>>>>>> origin/SUB1_LJH
