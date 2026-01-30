@@ -1,0 +1,89 @@
+<<<<<<< HEAD
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exchange Rate → LCD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="header">
+          <div class="badge">📟 Raspberry Pi · Flask · I2C LCD</div>
+          <h1 class="h1">환율을 LCD에 출력하기</h1>
+          <p class="sub">
+            보고 싶은 나라(통화)를 선택하면 라즈베리파이에 연결된 LCD에 매매기준율(또는 대체값)이 표시돼요.
+          </p>
+        </div>
+
+        <div class="content">
+          <form class="form" method="POST" action="/set">
+            <select class="select" name="unit">
+              {% for u in choices %}
+                <option value="{{u}}" {% if u==current %}selected{% endif %}>{{u}}</option>
+              {% endfor %}
+            </select>
+            <button class="btn" type="submit">
+              <span>LCD에 표시</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <div class="footer">
+            <div class="kv">
+              <span class="small">현재 선택</span>
+              <span class="pill">{{ current }}</span>
+            </div>
+            <div class="small">Tip: 주말엔 최근 영업일 데이터로 fallback</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+=======
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>광주 날씨 LCD</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="card">
+        <h1>광주 광산구 수완동</h1>
+
+        <div class="btn-group">
+            <button onclick="updateLCD()">LCD에 출력</button>
+            <button class="clear" onclick="clearLCD()">LCD 초기화</button>
+        </div>
+
+        <div id="result" class="result">
+            버튼을 눌러주세요 🌤️
+        </div>
+    </div>
+
+    <script>
+        function updateLCD() {
+            fetch("/update", { method: "POST" })
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("result").innerHTML =
+                        `<span class="temp">🌡 ${data.temp}°C</span>
+                         <span class="hum">💧 ${data.hum}%</span>`;
+                });
+        }
+
+        function clearLCD() {
+            fetch("/clear", { method: "POST" })
+                .then(() => {
+                    document.getElementById("result").innerText =
+                        "LCD가 초기화되었습니다 🧹";
+                });
+        }
+    </script>
+</body>
+>>>>>>> origin/SUB1_LJH
+</html>
