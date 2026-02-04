@@ -1,0 +1,73 @@
+# ==========================================
+# Integrated .gitignore for Python & STM32
+# ==========================================
+
+### 1. Python & Django ###
+*.py[cod]
+*$py.class
+__pycache__/
+*.so
+.Python
+*.log
+*.pot
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+build/
+dist/
+*.egg-info/
+*.egg
+.env
+.venv
+env/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+pyrightconfig.json
+
+### 2. Virtual Environments (venv) ###
+# covers common venv folder names and structures
+[Bb]in/
+[Ii]nclude/
+[Ll]ib/
+[Ll]ib64/
+[Ll]ocal/
+[Ss]cripts/
+pyvenv.cfg
+pip-selfcheck.json
+
+### 3. STM32CubeIDE & Embedded ###
+.metadata/
+.settings/
+Debug/
+Release/
+*.launch
+*.bin
+*.elf
+*.map
+*.hex
+*.o
+*.obj
+
+### 4. IDEs & Editors ###
+# PyCharm, VS Code, etc.
+.idea/
+.vscode/
+*.sln
+*.vcxproj
+*.user
+
+### 5. OS & System Files ###
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+desktop.ini
+
+### 6. Others ###
+*.zip
+*.tar.gz
+*.rar

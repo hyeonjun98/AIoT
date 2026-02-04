@@ -1,0 +1,6 @@
+path: C:/Users/SSAFY/Desktop/signal_blackbox_project/dataset
+train: images/train
+val: images/val
+names:
+  0: vehicular_signal
+  1: pedestrian_signal
