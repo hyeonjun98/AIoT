@@ -1,0 +1,58 @@
+# ================================
+# Environment Variable Sample
+# ================================
+
+# ================================
+# [EC2 Web Server Settings]
+# ================================
+
+# Flask 서버 내부 실행 포트
+FLASK_PORT=18000
+
+# UDP 상태 수신 포트 (Jetson → EC2)
+UDP_LISTEN_PORT=15106
+
+# 서버 도메인 (외부 장비가 상태 전송 시 사용)
+SERVER_HOST=i14c102.p.ssafy.io
+
+
+# ================================
+# [Jetson (Vehicle) Settings]
+# ================================
+
+# EC2 서버 주소 (상태 데이터 전송 대상)
+EC2_SERVER_HOST=i14c102.p.ssafy.io
+
+# EC2 서버 UDP 포트
+EC2_SERVER_UDP_PORT=15106
+
+# 조이스틱 제어 UDP 수신 포트 (Jetson 측)
+JETSON_UDP_LISTEN_PORT=5005
+
+# 카메라 인덱스
+CAMERA_INDEX=0
+
+
+# ================================
+# [Joystick Client (Laptop)]
+# ================================
+
+# Jetson IP 주소 (조이스틱 신호 전송 대상)
+JETSON_IP=개인 설정
+
+# Jetson UDP 포트
+JETSON_PORT=5005
+
+
+# ================================
+# [System Behavior Parameters]
+# ================================
+
+# AUTO 모드 기본 스로틀 값
+AUTO_THROTTLE=0.4
+
+# 조향 제어 비례 게인
+KP=0.8
+
+# YOLO 실행 주기 (프레임 단위)
+YOLO_EVERY_N=1
