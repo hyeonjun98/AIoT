@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>AI 자율주행 관제 시스템</title>
+    <style>
+        body { background-color: #121212; color: #e0e0e0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; text-align: center; }
+        .header { margin-bottom: 30px; border-bottom: 2px solid #333; padding-bottom: 10px; }
+        .main-layout { display: flex; justify-content: center; align-items: flex-start; gap: 30px; }
+        .video-section { background: #1e1e1e; padding: 10px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.5); }
+        .dashboard { background: #1e1e1e; padding: 30px; border-radius: 12px; width: 300px; text-align: left; box-shadow: 0 8px 16px rgba(0,0,0,0.5); }
+        .data-item { margin-bottom: 20px; font-size: 1.1rem; }
+        .label { color: #888; font-size: 0.9rem; display: block; }
+        .value { color: #00e676; font-weight: bold; font-size: 1.4rem; }
+        .alert-active { color: #ff1744; font-weight: bold; animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Vehicle Central Control Center</h1>
+    </div>
+    <div class="main-layout">
+        <div class="video-section">
+            <h3 style="margin-top:0;">Real-time AI Feed</h3>
+            <img src="http://{{ jetson_ip }}:5000/" width="640" alt="Video Feed">
+        </div>
+        <div class="dashboard">
+            <h3 style="margin-top:0; border-bottom: 1px solid #333; padding-bottom: 10px;">Telemetry</h3>
+            <div class="data-item">
+                <span class="label">Control Mode</span>
+                <span id="mode" class="value">-</span>
+            </div>
+            <div class="data-item">
+                <span class="label">Current Throttle</span>
+                <span id="th" class="value">0.0</span>
+            </div>
+            <div class="data-item">
+                <span class="label">Steering Angle</span>
+                <span id="st" class="value">0.0</span>
+            </div>
+            <div id="alert-box" style="margin-top: 30px; padding: 15px; border-radius: 8px; text-align: center;"></div>
+        </div>
+    </div>
+    <script>
+        async function updateData() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+                document.getElementById('mode').innerText = data.mode;
+                document.getElementById('th').innerText = data.throttle.toFixed(2);
+                document.getElementById('st').innerText = data.steer.toFixed(2);
+                const alertBox = document.getElementById('alert-box');
+                if(data.detected) {
+                    alertBox.innerHTML = "<span class='alert-active'> 장애물 감지: 정지됨</span>";
+                    alertBox.style.background = "rgba(255, 23, 68, 0.1)";
+                } else {
+                    alertBox.innerHTML = "<span style='color:#4caf50;'> 정상 주행 중</span>";
+                    alertBox.style.background = "rgba(76, 175, 80, 0.1)";
+                }
+            } catch (e) { console.error("Data fetch error", e); }
+        }
+        setInterval(updateData, 200);
+    </script>
+</body>
+</html>
